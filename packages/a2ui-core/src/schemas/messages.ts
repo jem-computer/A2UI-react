@@ -4,7 +4,6 @@
  */
 
 import { z } from 'zod';
-import { contextValueSchema } from './common.js';
 
 // Forward reference for component schema (will be imported from components.ts)
 // We'll use z.any() here and validate in components.ts

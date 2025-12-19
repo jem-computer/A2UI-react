@@ -29,7 +29,7 @@ import {
   Image as ImageIcon,
   Info,
   Lock,
-  LockOpen,
+  Unlock,
   Mail,
   MapPin,
   Menu,
@@ -90,7 +90,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   info: Info,
   locationOn: MapPin,
   lock: Lock,
-  lockOpen: LockOpen,
+  lockOpen: Unlock,
   mail: Mail,
   menu: Menu,
   moreVert: MoreVertical,
@@ -157,11 +157,14 @@ export function Icon({ id, name, dataContextPath, weight }: IconProps) {
     );
   }
 
-  return (
-    <IconComponent
-      className="a2ui-icon h-6 w-6"
-      data-component-id={id}
-      style={weight ? { flexGrow: weight } : undefined}
-    />
-  );
+  // Wrap in div when weight is provided, since Lucide icons don't accept style prop
+  if (weight) {
+    return (
+      <div data-component-id={id} style={{ flexGrow: weight }}>
+        <IconComponent className="a2ui-icon h-6 w-6" />
+      </div>
+    );
+  }
+
+  return <IconComponent className="a2ui-icon h-6 w-6" data-component-id={id} />;
 }
