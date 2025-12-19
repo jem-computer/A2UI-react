@@ -6,7 +6,7 @@
  */
 
 import type { Action } from '@a2ui/core';
-import { isPathBinding } from '@a2ui/core';
+import { isPathBinding, useA2UIStore as useStore } from '@a2ui/core';
 import { useCallback, useContext } from 'react';
 import { A2UIContext } from '../core/contexts.js';
 
@@ -32,7 +32,8 @@ export function useAction(
     throw new Error('useAction must be used within A2UIProvider');
   }
 
-  const { processor, surfaceId, onAction } = context;
+  const { surfaceId, onAction } = context;
+  const getData = useStore((state) => state.getData);
 
   return useCallback(() => {
     // Resolve context values
@@ -42,7 +43,7 @@ export function useAction(
       for (const [key, value] of Object.entries(action.context)) {
         if (isPathBinding(value)) {
           // Resolve path binding to actual value
-          resolvedContext[key] = processor.getData(surfaceId, value.path, dataContextPath);
+          resolvedContext[key] = getData(surfaceId, value.path, dataContextPath);
         } else {
           // Use literal value
           resolvedContext[key] = value;
@@ -59,5 +60,5 @@ export function useAction(
         context: resolvedContext,
       });
     }
-  }, [action, componentId, dataContextPath, processor, surfaceId, onAction]);
+  }, [action, componentId, dataContextPath, getData, surfaceId, onAction]);
 }

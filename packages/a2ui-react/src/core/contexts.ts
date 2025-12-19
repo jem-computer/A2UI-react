@@ -1,15 +1,16 @@
 /**
  * React contexts for A2UI integration.
  *
- * - A2UIContext: Provides the message processor and current surface/data context
+ * - A2UIContext: Provides current surface/data context and message processing methods
  * - ComponentRegistryContext: Provides the component registry map
+ *
+ * Note: Global state is managed by the Zustand store (@a2ui/core/useA2UIStore)
  */
 
-import type { MessageProcessor } from '@a2ui/core';
+import type { ServerMessage } from '@a2ui/core';
 import { createContext } from 'react';
 
 export interface A2UIContextValue {
-  processor: MessageProcessor;
   surfaceId: string;
   dataContextPath: string;
   onAction?: (action: {
@@ -18,6 +19,9 @@ export interface A2UIContextValue {
     sourceComponentId: string;
     context: Record<string, any>;
   }) => void;
+  processMessage: (message: ServerMessage) => void;
+  processMessages: (messages: ServerMessage[]) => void;
+  processStream: (stream: ReadableStream<Uint8Array>) => Promise<void>;
 }
 
 export const A2UIContext = createContext<A2UIContextValue | null>(null);

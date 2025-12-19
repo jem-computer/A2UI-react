@@ -7,7 +7,7 @@
  */
 
 import type { BooleanOrPath, NumberOrPath, StringArrayOrPath, StringOrPath } from '@a2ui/core';
-import { isPathBinding } from '@a2ui/core';
+import { isPathBinding, useA2UIStore as useStore } from '@a2ui/core';
 import { useCallback, useContext } from 'react';
 import { A2UIContext } from '../core/contexts.js';
 import { useDataBinding } from './useDataBinding.js';
@@ -29,7 +29,8 @@ export function useTwoWayBinding(
     throw new Error('useTwoWayBinding must be used within A2UIProvider');
   }
 
-  const { processor, surfaceId } = context;
+  const { surfaceId } = context;
+  const setData = useStore((state) => state.setData);
 
   // Get current value
   const currentValue = useDataBinding(value, dataContextPath);
@@ -39,10 +40,10 @@ export function useTwoWayBinding(
   const setValue = useCallback(
     (newValue: string) => {
       if (isPathBinding(value)) {
-        processor.setData(surfaceId, value.path, dataContextPath, newValue);
+        setData(surfaceId, value.path, dataContextPath, newValue);
       }
     },
-    [processor, surfaceId, value, dataContextPath],
+    [setData, surfaceId, value, dataContextPath],
   );
 
   return [stringValue, setValue];
@@ -64,7 +65,8 @@ export function useNumberTwoWayBinding(
     throw new Error('useNumberTwoWayBinding must be used within A2UIProvider');
   }
 
-  const { processor, surfaceId } = context;
+  const { surfaceId } = context;
+  const setData = useStore((state) => state.setData);
 
   const currentValue = useDataBinding(value, dataContextPath);
   const numberValue =
@@ -73,10 +75,10 @@ export function useNumberTwoWayBinding(
   const setValue = useCallback(
     (newValue: number) => {
       if (isPathBinding(value)) {
-        processor.setData(surfaceId, value.path, dataContextPath, newValue);
+        setData(surfaceId, value.path, dataContextPath, newValue);
       }
     },
-    [processor, surfaceId, value, dataContextPath],
+    [setData, surfaceId, value, dataContextPath],
   );
 
   return [numberValue, setValue];
@@ -98,7 +100,8 @@ export function useBooleanTwoWayBinding(
     throw new Error('useBooleanTwoWayBinding must be used within A2UIProvider');
   }
 
-  const { processor, surfaceId } = context;
+  const { surfaceId } = context;
+  const setData = useStore((state) => state.setData);
 
   const currentValue = useDataBinding(value, dataContextPath);
   const booleanValue = Boolean(currentValue);
@@ -106,10 +109,10 @@ export function useBooleanTwoWayBinding(
   const setValue = useCallback(
     (newValue: boolean) => {
       if (isPathBinding(value)) {
-        processor.setData(surfaceId, value.path, dataContextPath, newValue);
+        setData(surfaceId, value.path, dataContextPath, newValue);
       }
     },
-    [processor, surfaceId, value, dataContextPath],
+    [setData, surfaceId, value, dataContextPath],
   );
 
   return [booleanValue, setValue];
@@ -131,7 +134,8 @@ export function useStringArrayTwoWayBinding(
     throw new Error('useStringArrayTwoWayBinding must be used within A2UIProvider');
   }
 
-  const { processor, surfaceId } = context;
+  const { surfaceId } = context;
+  const setData = useStore((state) => state.setData);
 
   const currentValue = useDataBinding(value, dataContextPath);
   const arrayValue = Array.isArray(currentValue) ? currentValue : [];
@@ -139,10 +143,10 @@ export function useStringArrayTwoWayBinding(
   const setValue = useCallback(
     (newValue: string[]) => {
       if (isPathBinding(value)) {
-        processor.setData(surfaceId, value.path, dataContextPath, newValue);
+        setData(surfaceId, value.path, dataContextPath, newValue);
       }
     },
-    [processor, surfaceId, value, dataContextPath],
+    [setData, surfaceId, value, dataContextPath],
   );
 
   return [arrayValue, setValue];

@@ -18,10 +18,9 @@ export interface SurfaceProps {
 
 export function Surface({ surfaceId, fallback = null }: SurfaceProps) {
   const context = useA2UI();
-  const { processor } = context;
 
   // Subscribe to this specific surface
-  const surface = useSurface(processor, surfaceId);
+  const surface = useSurface(surfaceId);
 
   // If surface doesn't exist or has no component tree, show fallback
   if (!surface || !surface.componentTree || !surface.componentTree.root) {

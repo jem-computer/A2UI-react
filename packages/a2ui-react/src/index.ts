@@ -13,7 +13,7 @@
 // Core exports
 export { A2UIProvider, useA2UI, useComponentRegistry } from './core/A2UIProvider.js';
 export type { A2UIContextValue, ComponentRegistryContextValue } from './core/contexts.js';
-export { useA2UIStore, useSurface } from './core/useA2UIStore.js';
+export { useSurface, useSurfaceIds } from './core/useA2UIStore.js';
 export { useAction } from './hooks/useAction.js';
 // Data binding hooks
 export {

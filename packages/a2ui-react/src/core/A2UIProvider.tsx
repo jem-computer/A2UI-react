@@ -2,14 +2,16 @@
  * A2UIProvider - Main entry point for using A2UI in React.
  *
  * Provides:
- * - MessageProcessor instance (stable reference)
  * - Component registry for rendering
  * - Action callback handler
  * - API methods for processing messages and streams
+ *
+ * Note: State management is handled by the global Zustand store.
+ * Use useA2UIStore() from @a2ui/core to access the store directly.
  */
 
-import { MessageProcessor, type ServerMessage } from '@a2ui/core';
-import React, { useCallback, useMemo, useRef } from 'react';
+import { useA2UIStore as useStore } from '@a2ui/core';
+import React, { useCallback, useMemo } from 'react';
 import { A2UIContext, ComponentRegistryContext } from './contexts.js';
 
 export interface A2UIProviderProps {
@@ -21,33 +23,15 @@ export interface A2UIProviderProps {
     sourceComponentId: string;
     context: Record<string, any>;
   }) => void;
-  processor?: MessageProcessor;
 }
 
-export function A2UIProvider({
-  children,
-  components = {},
-  onAction,
-  processor: externalProcessor,
-}: A2UIProviderProps) {
-  // Create stable processor instance (or use provided one)
-  const internalProcessorRef = useRef<MessageProcessor>();
-  if (!internalProcessorRef.current) {
-    internalProcessorRef.current = new MessageProcessor();
-  }
-
-  const processor = externalProcessor || internalProcessorRef.current;
+export function A2UIProvider({ children, components = {}, onAction }: A2UIProviderProps) {
+  // Access the global Zustand store
+  const processMessage = useStore((state) => state.processMessage);
+  const processMessages = useStore((state) => state.processMessages);
 
   // Create component registry
   const registry = useMemo(() => new Map(Object.entries(components)), [components]);
-
-  // API for processing single message
-  const processMessage = useCallback(
-    (message: ServerMessage) => {
-      processor.processMessage(message);
-    },
-    [processor],
-  );
 
   // API for processing JSONL stream
   const processStream = useCallback(
@@ -69,7 +53,7 @@ export function A2UIProvider({
             if (line.trim()) {
               try {
                 const message = JSON.parse(line);
-                processor.processMessage(message);
+                processMessage(message);
               } catch (error) {
                 console.error('Failed to parse message:', error, line);
               }
@@ -81,7 +65,7 @@ export function A2UIProvider({
         if (buffer.trim()) {
           try {
             const message = JSON.parse(buffer);
-            processor.processMessage(message);
+            processMessage(message);
           } catch (error) {
             console.error('Failed to parse final message:', error);
           }
@@ -91,20 +75,20 @@ export function A2UIProvider({
         throw error;
       }
     },
-    [processor],
+    [processMessage],
   );
 
   // Context value (will be overridden by Surface with surfaceId)
   const contextValue = useMemo(
     () => ({
-      processor,
       surfaceId: '',
       dataContextPath: '/',
       onAction,
       processMessage,
+      processMessages,
       processStream,
     }),
-    [processor, onAction, processMessage, processStream],
+    [onAction, processMessage, processMessages, processStream],
   );
 
   return (

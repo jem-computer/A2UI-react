@@ -4,12 +4,12 @@
  * These hooks resolve *OrPath values (StringOrPath, NumberOrPath, etc.)
  * by either returning the literal value or fetching from the data model.
  *
- * Uses useSyncExternalStore to subscribe to data changes.
+ * Uses Zustand store to subscribe to data changes.
  */
 
 import type { BooleanOrPath, NumberOrPath, StringOrPath } from '@a2ui/core';
-import { isPathBinding } from '@a2ui/core';
-import { useCallback, useContext, useSyncExternalStore } from 'react';
+import { isPathBinding, useA2UIStore as useStore } from '@a2ui/core';
+import { useContext } from 'react';
 import { A2UIContext } from '../core/contexts.js';
 
 /**
@@ -28,28 +28,15 @@ export function useDataBinding<T = any>(
     throw new Error('useDataBinding must be used within A2UIProvider');
   }
 
-  const { processor, surfaceId } = context;
+  const { surfaceId } = context;
 
   // If it's a literal value, return it directly
   if (!isPathBinding(value)) {
     return value as T;
   }
 
-  // Subscribe to changes in this specific path
-  const subscribe = useCallback(
-    (callback: () => void) => {
-      return processor.subscribe(callback);
-    },
-    [processor],
-  );
-
-  const getSnapshot = useCallback(() => {
-    return processor.getData(surfaceId, value.path, dataContextPath);
-  }, [processor, surfaceId, value.path, dataContextPath]);
-
-  const getServerSnapshot = useCallback(() => null, []);
-
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot) as T;
+  // Use Zustand selector to subscribe to this specific data path
+  return useStore((state) => state.getData(surfaceId, value.path, dataContextPath)) as T;
 }
 
 /**

@@ -1,16 +1,16 @@
-import { MessageProcessor } from '@a2ui/core';
+import { useA2UIStore } from '@a2ui/core';
 import { A2UIProvider, Surface } from '@a2ui/react';
 import { defaultComponents } from '@a2ui/react-components';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect } from 'react';
 
 function App() {
-  // Create a stable processor instance
-  const processor = useMemo(() => new MessageProcessor(), []);
+  // Access the global Zustand store
+  const processMessage = useA2UIStore((state) => state.processMessage);
 
   // Initialize the surface on mount
   useEffect(() => {
     // Step 1: Create the surface
-    processor.processMessage({
+    processMessage({
       createSurface: {
         surfaceId: 'contact-form',
         catalogId: 'a2ui.dev:standard',
@@ -18,7 +18,7 @@ function App() {
     });
 
     // Step 2: Add components
-    processor.processMessage({
+    processMessage({
       updateComponents: {
         surfaceId: 'contact-form',
         components: [
@@ -105,7 +105,7 @@ function App() {
     });
 
     // Step 3: Initialize the data model
-    processor.processMessage({
+    processMessage({
       updateDataModel: {
         surfaceId: 'contact-form',
         op: 'replace',
@@ -121,7 +121,7 @@ function App() {
         },
       },
     });
-  }, [processor]);
+  }, [processMessage]);
 
   const handleAction = useCallback((payload: {
     surfaceId: string;
@@ -132,7 +132,7 @@ function App() {
 
     // Simulate form submission
     if (payload.sourceComponentId === 'submit-button') {
-      processor.processMessage({
+      processMessage({
         updateDataModel: {
           surfaceId: 'contact-form',
           op: 'replace',
@@ -143,7 +143,7 @@ function App() {
 
       // Reset status after 3 seconds
       setTimeout(() => {
-        processor.processMessage({
+        processMessage({
           updateDataModel: {
             surfaceId: 'contact-form',
             op: 'replace',
@@ -153,7 +153,7 @@ function App() {
         });
       }, 3000);
     }
-  }, [processor]);
+  }, [processMessage]);
 
   console.log(defaultComponents)
 
@@ -169,11 +169,7 @@ function App() {
 
 
 
-        <A2UIProvider
-          components={defaultComponents}
-          processor={processor}
-          onAction={handleAction}
-        >
+        <A2UIProvider components={defaultComponents} onAction={handleAction}>
           <Surface surfaceId="contact-form" />
         </A2UIProvider>
 

@@ -9,8 +9,14 @@
 import type { ChildrenTemplate } from '../schemas/common.js';
 import { isChildrenTemplate } from '../schemas/common.js';
 import type { Component } from '../schemas/components.js';
-import { DataStore } from './DataStore.js';
 import { PathResolver } from './PathResolver.js';
+
+/**
+ * Simple data accessor interface for ComponentTree.
+ */
+export interface DataAccessor {
+  get(path: string): any;
+}
 
 /**
  * Resolved component with data context and resolved properties.
@@ -29,7 +35,7 @@ export class ComponentTree {
 
   constructor(
     private componentMap: Map<string, Component>,
-    private dataStore: DataStore,
+    private dataAccessor: DataAccessor,
     private resolver: PathResolver,
   ) {
     // Build tree starting from root component
@@ -152,7 +158,7 @@ export class ComponentTree {
     const resolvedPath = this.resolver.resolve(template.path, dataContextPath);
 
     // Get data array from data store
-    const data = this.dataStore.get(resolvedPath);
+    const data = this.dataAccessor.get(resolvedPath);
 
     if (!Array.isArray(data)) {
       // If data is not an array (or doesn't exist), return empty array
