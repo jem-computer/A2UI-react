@@ -34,6 +34,7 @@ export class MessageProcessor {
   private surfaces = new Map<string, Surface>();
   private subscriptions = new Set<SubscriptionCallback>();
   private resolver = new PathResolver();
+  private cachedSnapshot: ReadonlyMap<string, Surface> = new Map();
 
   // ===== External Store Interface =====
 
@@ -53,10 +54,10 @@ export class MessageProcessor {
    * Gets a snapshot of the current state.
    * Required by React's useSyncExternalStore.
    *
-   * @returns Readonly map of all surfaces
+   * @returns Readonly map of all surfaces (cached, updated on state changes)
    */
   getSnapshot(): ReadonlyMap<string, Surface> {
-    return this.surfaces;
+    return this.cachedSnapshot;
   }
 
   /**
@@ -230,6 +231,8 @@ export class MessageProcessor {
   // ===== Notification =====
 
   private notifySubscribers(): void {
+    // Create a new snapshot reference so React detects the change
+    this.cachedSnapshot = new Map(this.surfaces);
     this.subscriptions.forEach((callback) => callback());
   }
 
