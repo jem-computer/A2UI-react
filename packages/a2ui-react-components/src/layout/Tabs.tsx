@@ -69,6 +69,7 @@ function TabButton({
 
   return (
     <button
+      type="button"
       className={`px-4 py-2 font-medium transition-colors ${
         isActive
           ? 'border-b-2 border-primary-500 text-primary-600'

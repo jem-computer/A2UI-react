@@ -45,11 +45,13 @@ export function Modal({ id, entryPointChild, contentChild, weight }: ModalProps)
             >
               {/* Close button */}
               <button
+                type="button"
                 className="absolute right-2 top-2 rounded-full p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close modal"
               >
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <title>Close</title>
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"

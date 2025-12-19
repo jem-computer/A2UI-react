@@ -135,7 +135,12 @@ export interface IconProps {
 }
 
 export function Icon({ id, name, dataContextPath, weight }: IconProps) {
-  const resolvedName = typeof name === 'string' ? name : useResolvedString(name, dataContextPath);
+  // Always call hook - pass empty string as fallback for string names
+  const resolvedFromPath = useResolvedString(
+    typeof name === 'string' ? { path: '' } : name,
+    dataContextPath,
+  );
+  const resolvedName = typeof name === 'string' ? name : resolvedFromPath;
 
   const IconComponent = iconMap[resolvedName];
 

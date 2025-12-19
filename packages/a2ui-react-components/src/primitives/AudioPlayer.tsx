@@ -16,9 +16,12 @@ export interface AudioPlayerProps {
 
 export function AudioPlayer({ id, url, description, dataContextPath, weight }: AudioPlayerProps) {
   const resolvedUrl = useResolvedString(url, dataContextPath);
-  const resolvedDescription = description
-    ? useResolvedString(description, dataContextPath)
-    : undefined;
+  // Always call hook - pass empty object as fallback when description is undefined
+  const resolvedDescriptionFromPath = useResolvedString(
+    description || { path: '' },
+    dataContextPath,
+  );
+  const resolvedDescription = description ? resolvedDescriptionFromPath : undefined;
 
   return (
     <div
