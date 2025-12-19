@@ -6,8 +6,8 @@
  */
 
 import React from 'react';
-import { A2UIContext } from '../core/contexts.js';
 import { useA2UI } from '../core/A2UIProvider.js';
+import { A2UIContext } from '../core/contexts.js';
 import { useSurface } from '../core/useA2UIStore.js';
 import { ComponentRenderer } from './ComponentRenderer.js';
 

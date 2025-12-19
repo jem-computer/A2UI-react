@@ -4,7 +4,6 @@
  * Displays children in a vertical or horizontal scrollable list.
  */
 
-import React from 'react';
 import type { ResolvedComponent } from '@a2ui/core';
 import { ComponentRenderer } from '@a2ui/react';
 

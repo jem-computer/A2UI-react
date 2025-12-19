@@ -12,8 +12,7 @@
  * - Component tree builder
  */
 
-// Export all schemas and types
-export * from './schemas/index.js';
-
 // Export processor and data binding utilities
 export * from './processor/index.js';
+// Export all schemas and types
+export * from './schemas/index.js';

@@ -4,7 +4,6 @@
  * Wraps a single child component in a card with border, shadow, and padding.
  */
 
-import React from 'react';
 import type { ResolvedComponent } from '@a2ui/core';
 import { ComponentRenderer } from '@a2ui/react';
 

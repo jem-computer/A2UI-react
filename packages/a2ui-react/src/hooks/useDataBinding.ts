@@ -7,10 +7,10 @@
  * Uses useSyncExternalStore to subscribe to data changes.
  */
 
-import { useContext, useCallback, useSyncExternalStore } from 'react';
-import { A2UIContext } from '../core/contexts.js';
-import type { StringOrPath, NumberOrPath, BooleanOrPath } from '@a2ui/core';
+import type { BooleanOrPath, NumberOrPath, StringOrPath } from '@a2ui/core';
 import { isPathBinding } from '@a2ui/core';
+import { useCallback, useContext, useSyncExternalStore } from 'react';
+import { A2UIContext } from '../core/contexts.js';
 
 /**
  * Generic hook for resolving data-bound values.
@@ -59,10 +59,7 @@ export function useDataBinding<T = any>(
  * @param dataContextPath - Current data context
  * @returns Resolved string value
  */
-export function useResolvedString(
-  value: StringOrPath,
-  dataContextPath: string = '/',
-): string {
+export function useResolvedString(value: StringOrPath, dataContextPath: string = '/'): string {
   const resolved = useDataBinding(value, dataContextPath);
   return resolved?.toString() ?? '';
 }
@@ -74,10 +71,7 @@ export function useResolvedString(
  * @param dataContextPath - Current data context
  * @returns Resolved number value
  */
-export function useResolvedNumber(
-  value: NumberOrPath,
-  dataContextPath: string = '/',
-): number {
+export function useResolvedNumber(value: NumberOrPath, dataContextPath: string = '/'): number {
   const resolved = useDataBinding(value, dataContextPath);
   if (typeof resolved === 'number') return resolved;
   const parsed = parseFloat(resolved);
@@ -91,10 +85,7 @@ export function useResolvedNumber(
  * @param dataContextPath - Current data context
  * @returns Resolved boolean value
  */
-export function useResolvedBoolean(
-  value: BooleanOrPath,
-  dataContextPath: string = '/',
-): boolean {
+export function useResolvedBoolean(value: BooleanOrPath, dataContextPath: string = '/'): boolean {
   const resolved = useDataBinding(value, dataContextPath);
   return Boolean(resolved);
 }

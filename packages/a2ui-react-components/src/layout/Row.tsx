@@ -4,7 +4,6 @@
  * Arranges children horizontally with configurable distribution and alignment.
  */
 
-import React from 'react';
 import type { ResolvedComponent } from '@a2ui/core';
 import { ComponentRenderer } from '@a2ui/react';
 

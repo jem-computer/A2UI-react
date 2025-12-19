@@ -6,11 +6,11 @@
  * update the data model as the user interacts with them.
  */
 
-import { useContext, useCallback } from 'react';
+import type { BooleanOrPath, NumberOrPath, StringArrayOrPath, StringOrPath } from '@a2ui/core';
+import { isPathBinding } from '@a2ui/core';
+import { useCallback, useContext } from 'react';
 import { A2UIContext } from '../core/contexts.js';
 import { useDataBinding } from './useDataBinding.js';
-import type { StringOrPath, NumberOrPath, BooleanOrPath, StringArrayOrPath } from '@a2ui/core';
-import { isPathBinding } from '@a2ui/core';
 
 /**
  * Hook for two-way binding of string values.
@@ -67,7 +67,8 @@ export function useNumberTwoWayBinding(
   const { processor, surfaceId } = context;
 
   const currentValue = useDataBinding(value, dataContextPath);
-  const numberValue = typeof currentValue === 'number' ? currentValue : parseFloat(currentValue) || 0;
+  const numberValue =
+    typeof currentValue === 'number' ? currentValue : parseFloat(currentValue) || 0;
 
   const setValue = useCallback(
     (newValue: number) => {

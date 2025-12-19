@@ -16,9 +16,9 @@
 
 import type { Component } from '../schemas/components.js';
 import type { ServerMessage } from '../schemas/messages.js';
-import { PathResolver } from './PathResolver.js';
-import { DataStore } from './DataStore.js';
 import { ComponentTree, type ResolvedComponent } from './ComponentTree.js';
+import { DataStore } from './DataStore.js';
+import { PathResolver } from './PathResolver.js';
 
 export type SubscriptionCallback = () => void;
 
@@ -184,11 +184,7 @@ export class MessageProcessor {
       return;
     }
 
-    surface.componentTree = new ComponentTree(
-      surface.components,
-      surface.dataStore,
-      this.resolver,
-    );
+    surface.componentTree = new ComponentTree(surface.components, surface.dataStore, this.resolver);
   }
 
   // ===== Data Access (for React components) =====

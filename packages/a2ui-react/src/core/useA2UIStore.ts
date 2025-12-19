@@ -4,8 +4,8 @@
  * Uses React's useSyncExternalStore for optimal performance and SSR support.
  */
 
-import { useSyncExternalStore, useCallback } from 'react';
 import type { MessageProcessor, Surface } from '@a2ui/core';
+import { useCallback, useSyncExternalStore } from 'react';
 
 /**
  * Hook to subscribe to all surfaces in the message processor.
@@ -13,9 +13,7 @@ import type { MessageProcessor, Surface } from '@a2ui/core';
  * @param processor - MessageProcessor instance
  * @returns ReadonlyMap of all surfaces
  */
-export function useA2UIStore(
-  processor: MessageProcessor,
-): ReadonlyMap<string, Surface> {
+export function useA2UIStore(processor: MessageProcessor): ReadonlyMap<string, Surface> {
   const subscribe = useCallback(
     (callback: () => void) => processor.subscribe(callback),
     [processor],
@@ -36,10 +34,7 @@ export function useA2UIStore(
  * @param surfaceId - Surface ID to subscribe to
  * @returns Surface or undefined
  */
-export function useSurface(
-  processor: MessageProcessor,
-  surfaceId: string,
-): Surface | undefined {
+export function useSurface(processor: MessageProcessor, surfaceId: string): Surface | undefined {
   const surfaces = useA2UIStore(processor);
   return surfaces.get(surfaceId);
 }

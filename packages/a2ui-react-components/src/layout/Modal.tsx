@@ -5,10 +5,10 @@
  * Uses React Portal for rendering overlay.
  */
 
-import React, { useState } from 'react';
-import { createPortal } from 'react-dom';
 import type { ResolvedComponent } from '@a2ui/core';
 import { ComponentRenderer } from '@a2ui/react';
+import { useState } from 'react';
+import { createPortal } from 'react-dom';
 
 export interface ModalProps {
   id: string;
@@ -18,12 +18,7 @@ export interface ModalProps {
   contentChild: ResolvedComponent;
 }
 
-export function Modal({
-  id,
-  entryPointChild,
-  contentChild,
-  weight,
-}: ModalProps) {
+export function Modal({ id, entryPointChild, contentChild, weight }: ModalProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -54,12 +49,7 @@ export function Modal({
                 onClick={() => setIsOpen(false)}
                 aria-label="Close modal"
               >
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"

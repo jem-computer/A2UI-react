@@ -5,13 +5,13 @@
 
 import { z } from 'zod';
 import {
-  componentCommonSchema,
-  stringOrPathSchema,
-  numberOrPathSchema,
-  booleanOrPathSchema,
-  stringArrayOrPathSchema,
-  childrenPropertySchema,
   actionSchema,
+  booleanOrPathSchema,
+  childrenPropertySchema,
+  componentCommonSchema,
+  numberOrPathSchema,
+  stringArrayOrPathSchema,
+  stringOrPathSchema,
 } from './common.js';
 
 // ===== Display Components =====

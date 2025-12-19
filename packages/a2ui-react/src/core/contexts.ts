@@ -5,8 +5,8 @@
  * - ComponentRegistryContext: Provides the component registry map
  */
 
-import { createContext } from 'react';
 import type { MessageProcessor } from '@a2ui/core';
+import { createContext } from 'react';
 
 export interface A2UIContextValue {
   processor: MessageProcessor;

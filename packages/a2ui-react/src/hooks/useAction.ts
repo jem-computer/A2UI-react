@@ -5,10 +5,10 @@
  * the action via the onAction callback provided to A2UIProvider.
  */
 
-import { useContext, useCallback } from 'react';
-import { A2UIContext } from '../core/contexts.js';
 import type { Action } from '@a2ui/core';
 import { isPathBinding } from '@a2ui/core';
+import { useCallback, useContext } from 'react';
+import { A2UIContext } from '../core/contexts.js';
 
 /**
  * Hook for handling component actions (e.g., button clicks).
@@ -42,11 +42,7 @@ export function useAction(
       for (const [key, value] of Object.entries(action.context)) {
         if (isPathBinding(value)) {
           // Resolve path binding to actual value
-          resolvedContext[key] = processor.getData(
-            surfaceId,
-            value.path,
-            dataContextPath,
-          );
+          resolvedContext[key] = processor.getData(surfaceId, value.path, dataContextPath);
         } else {
           // Use literal value
           resolvedContext[key] = value;

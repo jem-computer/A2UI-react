@@ -6,11 +6,11 @@
  * handling templates for dynamic list rendering.
  */
 
-import type { Component } from '../schemas/components.js';
 import type { ChildrenTemplate } from '../schemas/common.js';
 import { isChildrenTemplate } from '../schemas/common.js';
-import { PathResolver } from './PathResolver.js';
+import type { Component } from '../schemas/components.js';
 import { DataStore } from './DataStore.js';
+import { PathResolver } from './PathResolver.js';
 
 /**
  * Resolved component with data context and resolved properties.
@@ -64,12 +64,7 @@ export class ComponentTree {
     for (const [key, value] of Object.entries(component)) {
       if (key === 'id' || key === 'component' || key === 'weight') continue;
 
-      resolved.properties[key] = this.resolveProperty(
-        key,
-        value,
-        dataContextPath,
-        visitedSuffix,
-      );
+      resolved.properties[key] = this.resolveProperty(key, value, dataContextPath, visitedSuffix);
     }
 
     return resolved;

@@ -8,8 +8,8 @@
  * - API methods for processing messages and streams
  */
 
-import React, { useMemo, useCallback, useRef } from 'react';
 import { MessageProcessor, type ServerMessage } from '@a2ui/core';
+import React, { useCallback, useMemo, useRef } from 'react';
 import { A2UIContext, ComponentRegistryContext } from './contexts.js';
 
 export interface A2UIProviderProps {
@@ -39,10 +39,7 @@ export function A2UIProvider({
   const processor = externalProcessor || internalProcessorRef.current;
 
   // Create component registry
-  const registry = useMemo(
-    () => new Map(Object.entries(components)),
-    [components],
-  );
+  const registry = useMemo(() => new Map(Object.entries(components)), [components]);
 
   // API for processing single message
   const processMessage = useCallback(
@@ -112,9 +109,7 @@ export function A2UIProvider({
 
   return (
     <ComponentRegistryContext.Provider value={{ registry }}>
-      <A2UIContext.Provider value={contextValue as any}>
-        {children}
-      </A2UIContext.Provider>
+      <A2UIContext.Provider value={contextValue as any}>{children}</A2UIContext.Provider>
     </ComponentRegistryContext.Provider>
   );
 }

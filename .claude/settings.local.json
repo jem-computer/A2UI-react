@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tree:*)",
+      "Bash(cat:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: initialize monorepo for A2UI v0.9 React renderer\n\nSet up monorepo structure with pnpm workspaces and Turborepo:\n- Root package.json with workspaces for packages/* and examples/*\n- Turborepo configuration for build orchestration\n- TypeScript configurations with project references\n- Three packages: @a2ui/core, @a2ui/react, @a2ui/react-components\n- Tailwind CSS configuration for component styling\n\nThis is an exploratory implementation of the v0.9 spec, designed for\nadaptability as the spec evolves.\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git commit:*)",
+      "Bash(pnpm install)",
+      "Bash(pnpm run build:*)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm lint:fix:*)",
+      "Bash(pnpm biome check:*)"
+    ]
+  }
+}

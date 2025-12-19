@@ -4,8 +4,6 @@
  * Displays a horizontal or vertical dividing line.
  */
 
-import React from 'react';
-
 export interface DividerProps {
   id: string;
   weight?: number;

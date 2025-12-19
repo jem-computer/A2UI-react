@@ -9,7 +9,5 @@
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"],
-  "references": [
-    { "path": "../a2ui-core" }
-  ]
+  "references": [{ "path": "../a2ui-core" }]
 }

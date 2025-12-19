@@ -19,10 +19,7 @@ export const numberOrPathSchema = z.union([z.number(), pathBindingSchema]);
 
 export const booleanOrPathSchema = z.union([z.boolean(), pathBindingSchema]);
 
-export const stringArrayOrPathSchema = z.union([
-  z.array(z.string()),
-  pathBindingSchema,
-]);
+export const stringArrayOrPathSchema = z.union([z.array(z.string()), pathBindingSchema]);
 
 export type StringOrPath = z.infer<typeof stringOrPathSchema>;
 export type NumberOrPath = z.infer<typeof numberOrPathSchema>;
@@ -30,12 +27,7 @@ export type BooleanOrPath = z.infer<typeof booleanOrPathSchema>;
 export type StringArrayOrPath = z.infer<typeof stringArrayOrPathSchema>;
 
 // Context value for actions - can be string, number, boolean, or path
-export const contextValueSchema = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  pathBindingSchema,
-]);
+export const contextValueSchema = z.union([z.string(), z.number(), z.boolean(), pathBindingSchema]);
 
 export type ContextValue = z.infer<typeof contextValueSchema>;
 
@@ -55,10 +47,7 @@ export const childrenTemplateSchema = z.object({
   path: z.string(),
 });
 
-export const childrenPropertySchema = z.union([
-  childrenArraySchema,
-  childrenTemplateSchema,
-]);
+export const childrenPropertySchema = z.union([childrenArraySchema, childrenTemplateSchema]);
 
 export type ChildrenArray = z.infer<typeof childrenArraySchema>;
 export type ChildrenTemplate = z.infer<typeof childrenTemplateSchema>;
@@ -75,18 +64,10 @@ export type ComponentCommon = z.infer<typeof componentCommonSchema>;
 // Helper type guards
 export function isPathBinding(value: any): value is PathBinding {
   return (
-    typeof value === 'object' &&
-    value !== null &&
-    'path' in value &&
-    typeof value.path === 'string'
+    typeof value === 'object' && value !== null && 'path' in value && typeof value.path === 'string'
   );
 }
 
 export function isChildrenTemplate(value: any): value is ChildrenTemplate {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'componentId' in value &&
-    'path' in value
-  );
+  return typeof value === 'object' && value !== null && 'componentId' in value && 'path' in value;
 }

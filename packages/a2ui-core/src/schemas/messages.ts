@@ -50,12 +50,8 @@ export const serverMessageSchema = z.union([
 ]);
 
 export type CreateSurfaceMessage = z.infer<typeof createSurfaceMessageSchema>;
-export type UpdateComponentsMessage = z.infer<
-  typeof updateComponentsMessageSchema
->;
-export type UpdateDataModelMessage = z.infer<
-  typeof updateDataModelMessageSchema
->;
+export type UpdateComponentsMessage = z.infer<typeof updateComponentsMessageSchema>;
+export type UpdateDataModelMessage = z.infer<typeof updateDataModelMessageSchema>;
 export type DeleteSurfaceMessage = z.infer<typeof deleteSurfaceMessageSchema>;
 export type ServerMessage = z.infer<typeof serverMessageSchema>;
 

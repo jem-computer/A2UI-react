@@ -4,9 +4,9 @@
  * Displays multiple tabs with titles, showing one active tab at a time.
  */
 
-import React, { useState } from 'react';
 import type { ResolvedComponent } from '@a2ui/core';
 import { ComponentRenderer, useResolvedString } from '@a2ui/react';
+import { useState } from 'react';
 
 export interface TabItem {
   title: string | { path: string };

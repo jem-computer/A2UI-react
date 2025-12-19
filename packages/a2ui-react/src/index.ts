@@ -12,28 +12,24 @@
 
 // Core exports
 export { A2UIProvider, useA2UI, useComponentRegistry } from './core/A2UIProvider.js';
-export { useA2UIStore, useSurface } from './core/useA2UIStore.js';
 export type { A2UIContextValue, ComponentRegistryContextValue } from './core/contexts.js';
-
+export { useA2UIStore, useSurface } from './core/useA2UIStore.js';
+export { useAction } from './hooks/useAction.js';
 // Data binding hooks
 export {
   useDataBinding,
-  useResolvedString,
-  useResolvedNumber,
   useResolvedBoolean,
+  useResolvedNumber,
+  useResolvedString,
 } from './hooks/useDataBinding.js';
-
 export {
-  useTwoWayBinding,
-  useNumberTwoWayBinding,
   useBooleanTwoWayBinding,
+  useNumberTwoWayBinding,
   useStringArrayTwoWayBinding,
+  useTwoWayBinding,
 } from './hooks/useTwoWayBinding.js';
-
-export { useAction } from './hooks/useAction.js';
-
+export type { ComponentRendererProps } from './renderer/ComponentRenderer.js';
 // Renderer exports
 export { ComponentRenderer } from './renderer/ComponentRenderer.js';
-export { Surface } from './renderer/Surface.js';
-export type { ComponentRendererProps } from './renderer/ComponentRenderer.js';
 export type { SurfaceProps } from './renderer/Surface.js';
+export { Surface } from './renderer/Surface.js';

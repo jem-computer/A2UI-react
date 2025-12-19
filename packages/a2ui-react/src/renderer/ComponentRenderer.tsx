@@ -5,8 +5,8 @@
  * Uses React.memo with custom comparison for optimal performance.
  */
 
-import React, { memo } from 'react';
 import type { ResolvedComponent } from '@a2ui/core';
+import React, { memo } from 'react';
 import { useComponentRegistry } from '../core/A2UIProvider.js';
 import { A2UIContext } from '../core/contexts.js';
 
@@ -54,23 +54,16 @@ function ComponentRendererInner({ component }: ComponentRendererProps) {
  *
  * Custom comparison prevents re-renders when component hasn't changed.
  */
-export const ComponentRenderer = memo(
-  ComponentRendererInner,
-  (prevProps, nextProps) => {
-    // Compare component identity and properties
-    return (
-      prevProps.component.id === nextProps.component.id &&
-      prevProps.component.type === nextProps.component.type &&
-      prevProps.component.dataContextPath ===
-        nextProps.component.dataContextPath &&
-      prevProps.component.weight === nextProps.component.weight &&
-      shallowEqual(
-        prevProps.component.properties,
-        nextProps.component.properties,
-      )
-    );
-  },
-);
+export const ComponentRenderer = memo(ComponentRendererInner, (prevProps, nextProps) => {
+  // Compare component identity and properties
+  return (
+    prevProps.component.id === nextProps.component.id &&
+    prevProps.component.type === nextProps.component.type &&
+    prevProps.component.dataContextPath === nextProps.component.dataContextPath &&
+    prevProps.component.weight === nextProps.component.weight &&
+    shallowEqual(prevProps.component.properties, nextProps.component.properties)
+  );
+});
 
 ComponentRenderer.displayName = 'ComponentRenderer';
 

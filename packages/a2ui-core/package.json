@@ -24,6 +24,10 @@
   "devDependencies": {
     "typescript": "^5.4.0"
   },
-  "keywords": ["a2ui", "protocol", "message-processor"],
+  "keywords": [
+    "a2ui",
+    "protocol",
+    "message-processor"
+  ],
   "license": "MIT"
 }
