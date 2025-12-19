@@ -4,7 +4,7 @@
  * Two-way bound checkbox with label.
  */
 
-import { useResolvedString, useTwoWayBinding } from '@a2ui/react';
+import { useResolvedString, useBooleanTwoWayBinding } from '@a2ui/react';
 
 export interface CheckBoxProps {
   id: string;
@@ -16,7 +16,7 @@ export interface CheckBoxProps {
 
 export function CheckBox({ id, label, value, dataContextPath, weight }: CheckBoxProps) {
   const resolvedLabel = useResolvedString(label, dataContextPath);
-  const [checked, setChecked] = useTwoWayBinding(value, dataContextPath);
+  const [checked, setChecked] = useBooleanTwoWayBinding(value, dataContextPath);
 
   return (
     <label

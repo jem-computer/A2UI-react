@@ -4,7 +4,7 @@
  * Two-way bound single or multiple choice selection.
  */
 
-import { useResolvedString, useTwoWayBinding } from '@a2ui/react';
+import { useResolvedString, useStringArrayTwoWayBinding } from '@a2ui/react';
 
 export interface ChoiceOption {
   label: string | { path: string };
@@ -31,7 +31,7 @@ export function ChoicePicker({
   weight,
 }: ChoicePickerProps) {
   const resolvedLabel = useResolvedString(label, dataContextPath);
-  const [selectedValues, setSelectedValues] = useTwoWayBinding<string[]>(value, dataContextPath);
+  const [selectedValues, setSelectedValues] = useStringArrayTwoWayBinding(value, dataContextPath);
 
   const isMutuallyExclusive = usageHint === 'mutuallyExclusive';
 
@@ -55,7 +55,7 @@ export function ChoicePicker({
     >
       <label className="text-sm font-medium text-gray-700">{resolvedLabel}</label>
       <div className="flex flex-col gap-2">
-        {options.map((option, index) => (
+        {options.map((option) => (
           <ChoiceOption
             key={option.value}
             option={option}

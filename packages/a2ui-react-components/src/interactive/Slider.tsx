@@ -4,7 +4,7 @@
  * Two-way bound numeric slider input.
  */
 
-import { useResolvedString, useTwoWayBinding } from '@a2ui/react';
+import { useResolvedString, useNumberTwoWayBinding } from '@a2ui/react';
 
 export interface SliderProps {
   id: string;
@@ -28,7 +28,7 @@ export function Slider({
   // Always call hook - pass fallback when label is undefined
   const resolvedLabelFromPath = useResolvedString(label || { path: '' }, dataContextPath);
   const resolvedLabel = label ? resolvedLabelFromPath : undefined;
-  const [sliderValue, setSliderValue] = useTwoWayBinding<number>(value, dataContextPath);
+  const [sliderValue, setSliderValue] = useNumberTwoWayBinding(value, dataContextPath);
 
   return (
     <div
