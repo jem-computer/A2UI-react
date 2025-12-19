@@ -32,6 +32,8 @@ export {
 
 export { useAction } from './hooks/useAction.js';
 
-// Renderer exports will be added in Phase 5
-// export { ComponentRenderer } from './renderer/ComponentRenderer.js';
-// export { Surface } from './renderer/Surface.js';
+// Renderer exports
+export { ComponentRenderer } from './renderer/ComponentRenderer.js';
+export { Surface } from './renderer/Surface.js';
+export type { ComponentRendererProps } from './renderer/ComponentRenderer.js';
+export type { SurfaceProps } from './renderer/Surface.js';
