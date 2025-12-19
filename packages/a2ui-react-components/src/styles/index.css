@@ -1,0 +1,36 @@
+/**
+ * A2UI React Components - Tailwind CSS Styles
+ *
+ * Import this file in your application to use the default component styles.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base component styles */
+@layer base {
+  /* Ensure proper box-sizing */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+/* Component-specific utilities */
+@layer components {
+  /* Primary color classes (customize in tailwind.config.js) */
+  .a2ui-button-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700;
+  }
+
+  .a2ui-button-secondary {
+    @apply border border-gray-300 bg-white text-gray-700 hover:bg-gray-50;
+  }
+
+  /* Focus ring styles for accessibility */
+  .a2ui-focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+}

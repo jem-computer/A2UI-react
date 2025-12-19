@@ -4,7 +4,7 @@
  * Two-way bound numeric slider input.
  */
 
-import { useResolvedString, useNumberTwoWayBinding } from '@a2ui/react';
+import { useNumberTwoWayBinding, useResolvedString } from '@a2ui/react';
 
 export interface SliderProps {
   id: string;
