@@ -1,0 +1,29 @@
+{
+  "name": "@a2ui/core",
+  "version": "0.9.0",
+  "description": "A2UI v0.9 Core - Framework-agnostic message processor and data binding",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rm -rf dist",
+    "test": "echo 'Tests TBD'",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  },
+  "keywords": ["a2ui", "protocol", "message-processor"],
+  "license": "MIT"
+}

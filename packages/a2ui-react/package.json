@@ -1,0 +1,34 @@
+{
+  "name": "@a2ui/react",
+  "version": "0.9.0",
+  "description": "A2UI v0.9 React integration - Hooks and components for React",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rm -rf dist",
+    "test": "echo 'Tests TBD'",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@a2ui/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "react": "^18.2.0",
+    "typescript": "^5.4.0"
+  },
+  "keywords": ["a2ui", "react", "hooks"],
+  "license": "MIT"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@a2ui/react-components",
+  "version": "0.9.0",
+  "description": "A2UI v0.9 Default Component Library - All 17 standard components with Tailwind styling",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles": "./src/styles/index.css"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rm -rf dist",
+    "test": "echo 'Tests TBD'",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@a2ui/core": "workspace:*",
+    "@a2ui/react": "workspace:*",
+    "lucide-react": "^0.344.0",
+    "react-markdown": "^9.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "react": "^18.2.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.4.0"
+  },
+  "keywords": ["a2ui", "react", "components", "tailwind"],
+  "license": "MIT"
+}
