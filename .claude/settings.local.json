@@ -10,7 +10,11 @@
       "Bash(pnpm run build:*)",
       "Bash(pnpm add:*)",
       "Bash(pnpm lint:fix:*)",
-      "Bash(pnpm biome check:*)"
+      "Bash(pnpm biome check:*)",
+      "mcp__playwright__browser_evaluate",
+      "mcp__playwright__browser_console_messages",
+      "Skill(superpowers:systematic-debugging)",
+      "mcp__playwright__browser_navigate"
     ]
   }
 }
